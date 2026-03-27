@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio</title>
+  <link href='https://fonts.googleapis.com/css?family=Chewy' rel='stylesheet' type='text/css'>
+</head>
+<body>
+  <style>
+  /* CSS styling from the amazing JavaScript30 webcourse, Flex Galleries! */
+
+    html {
+      box-sizing: border-box;
+      background: whitesmoke;
+      font-family: 'helvetica neue';
+      font-size: 20px;
+      font-weight: 200;
+    }
+    body {
+      margin: 0;
+    }
+
+    *, *:before, *:after {
+      box-sizing: inherit;
+    }
+
+    .panels {
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .panel {
+      background: #6B0F9C;
+      box-shadow: inset 0 0 0 5px rgba(255,255,255,0.1);
+      color: white;
+      text-align: center;
+      align-items: center;
+      transition:
+        font-size 0.7s cubic-bezier(0.61,-0.19, 0.7,-0.11),
+        flex 0.7s cubic-bezier(0.61,-0.19, 0.7,-0.11),
+        background 0.2s;
+      font-size: 20px;
+      background-size: cover;
+      background-position: center;
+      flex: 1;
+      justify-content: center;
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+
+    }
+
+    .panel1 { background: #d4e09b }
+    .panel2 { background: #f6f4d2; }
+    .panel3 { background: #cbdfbd; }
+    .panel4 { background: #f19c79; }
+
+    /* Flex Children */
+    .panel > * {
+      margin: 0;
+      width: 100%;
+      transition: transform 0.5s;
+      justify-content: center;
+      align-items: center;
+      display: flex;
+      flex: 1 0 auto;
+    }
+
+    .panel > *:first-child {
+        transform: translateY(-100%);
+        font-size: 0.01em;
+    }
+    .panel > *:last-child {
+        transform: translateY(+100%);
+        width: 0.1%
+    }
+
+    .panel.open-active > *:first-child {
+        transform: translateY(0);
+        font-size: 2em;
+    }
+    .panel.open-active > *:last-child {
+        transform: translateY(0);
+        width: 100%;
+    }
+
+    .panel p {
+      font-family: 'Chewy';
+      text-shadow: 0 0 4px rgba(0, 0, 0, 0.72), 0 0 14px rgba(0, 0, 0, 0.45);
+
+    }
+
+    .panel p:nth-child(2) {
+      font-size: 3em;
+    }
+    .panel p:nth-child(3) {
+      font-size: 2em;
+    }
+
+    .panel.open {
+      font-size: 15px;
+      flex: 3;
+    }
+
+    #popup {
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      transform: translate(-50%, -50%);
+      font-size: 20pt;
+      text-transform: uppercase;
+      font-family: 'Chewy';
+      box-shadow: inset 0 0 0 5px rgba(255,255,255,0.1);
+
+    }
+
+    #title {
+      font-size: 50px;
+    }
+    .demo {
+      object-fit: contain;
+    }
+    
+    .label { font-size: 20pt}
+
+  </style>
+
+<div id="popup" style="position:fixed; top:10%; left:50%; background:whitesmoke; padding:20px;">
+  <p id="title">Francesca's Project portfolio</p>
+  <p>Click on any of the panels below to explore</p>
+  </button>
+</div>
+  <div class="panels">
+    <div class="panel panel1">
+      <p>ASP.NET Core Web Application using Razor pages designed for users to track their runs. Takes user input through forms and writes to an SQLite database.</p>
+      <p>Run Tracker <br> . <br> .NET Web App</p>
+      <img class="demo" src="run_tracker_demo.gif">
+    </div>
+    <div class="panel panel2">
+      <p>Console application designed to retrieve images from an external Web API, The Cat API. Optionally, users can search for images by breed and save favourite images. A total view counter is included for each image.</p>
+      <p>Cat Image Retriever <br> . <br> .NET Console App</p>
+      <img class="demo"
+      src="cat_demo_update_final.gif">
+    </div>
+    <div class="panel panel3">
+      <p>Web API designed to perform CRUD (Create, Read, Update, Delete) operations to store data for a timed session in an SQLite database. Demonstration below uses Postman.</p>
+      <p>Session Logger  <br> . <br>  .NET  Web API </p>
+      <img class="demo" src="api.gif">
+    </div>
+    <div class="panel panel4">
+      <p>Salon appointment scheduler written in Bash script to take user input and peform SQL operations. The database stores available services, appointments and customer data with foreign key references between tables.</p>
+      <p>Appointment Scheduler <br> . <br> Bash & SQL </p>
+      <img class="demo" src="./appointment_demo_test.gif">
+
+
+  </div>
+
+  <script>
+  
+  const ElementsToStyle = document.getElementsByClassName("panel")
+  for (let i = 0; i<ElementsToStyle.length; i++) {
+    console.log(i)
+    
+    let elementToStyle = ElementsToStyle[i];
+    console.log(elementToStyle)
+    elementToStyle.addEventListener('click', function () {
+        var ElementsToStyle = document.getElementsByClassName("panel")
+        for (let x = 0; x<ElementsToStyle.length; x++) {
+          if (elementToStyle!= ElementsToStyle[x])
+        {
+           ElementsToStyle[x].classList.remove("open") 
+          
+        }}
+        
+        elementToStyle.classList.toggle("open") 
+        document.getElementById('popup').style.display='none';
+        
+        var gifs=document.getElementsByClassName('demo');
+        console.log(gifs)
+        
+        let date = Date.now()
+        // reset gifs manually
+        for (let xi= 0; xi<gifs.length; xi++) {
+          var gif = gifs[xi]
+  
+          var newgif = new Image()
+          newgif.src = gif.src.split("?")[0] + "?t=" + date;
+          newgif.className = gif.className;
+          console.log(newgif)
+
+          gif.replaceWith(newgif)
+
+        }
+    })
+    elementToStyle.addEventListener('transitionend', function (e) {
+
+        if (e.propertyName.includes('flex'))
+        {elementToStyle.classList.toggle("open-active") ;}
+        console.log(e)
+
+    })
+    }
+
+  </script>
+
+
+
+</body>
+</html>
